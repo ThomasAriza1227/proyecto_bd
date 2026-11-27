@@ -312,3 +312,223 @@ textarea:focus {
         display: none;
     }
 }
+
+/* --- Navegación activa --- */
+.nav-links a.activo {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* --- Sección Hero --- */
+.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 64px 0;
+}
+
+.hero-contenido {
+    max-width: 720px;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    background-color: rgba(37, 99, 235, 0.25);
+    border: 1px solid rgba(147, 197, 253, 0.4);
+    color: #bfdbfe;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-acciones .btn {
+    text-decoration: none;
+    display: inline-block;
+    flex: initial;
+    padding: 12px 24px;
+}
+
+.btn-secundario {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Beneficios --- */
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.beneficio-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border-top: 3px solid #2563eb;
+}
+
+.beneficio-item h3 {
+    font-size: 1.05rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.beneficio-item p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+/* --- Encabezado del Catálogo y Buscador --- */
+.catalogo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+}
+
+.catalogo-header h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 4px;
+}
+
+.catalogo-header .subtitulo-contacto {
+    margin-bottom: 0;
+}
+
+.buscador-box {
+    min-width: 260px;
+    flex: 0 1 320px;
+}
+
+.buscador-box input {
+    width: 100%;
+}
+
+/* --- Tarjeta de producto público --- */
+.badge-stock {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    width: fit-content;
+}
+
+.stock-disponible {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.stock-agotado {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.btn-consultar {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-consultar:hover {
+    background-color: #2563eb;
+}
+
+.texto-estado {
+    color: #64748b;
+    grid-column: 1 / -1;
+}
+
+/* --- Banner CTA --- */
+.cta-banner {
+    margin-top: 35px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cta-banner h2 {
+    font-size: 1.3rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.cta-banner p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.cta-banner .btn {
+    text-decoration: none;
+    flex: initial;
+    padding: 12px 24px;
+}
+
+/* --- Ajuste Responsive --- */
+@media (max-width: 768px) {
+    .beneficios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .nav-contenido {
+        height: auto;
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 14px;
+        font-size: 0.9rem;
+    }
+}

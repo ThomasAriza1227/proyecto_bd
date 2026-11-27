@@ -4,9 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Gestión de Productos</title>
+  <title>Mi Tienda — Inicio</title>
 
-  <!-- Fuente moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -16,67 +15,74 @@
 </head>
 
 <body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
   <header class="navbar">
     <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
+      <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
       <nav class="nav-links">
-        <a href="index.html">Inicio</a>
-        <a href="#productos">Productos</a>
+        <a href="index.html" class="activo">Inicio</a>
+        <a href="productos.html">Gestionar Productos</a>
+        <a href="resenas.html">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
   </header>
 
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
-  <main class="contenedor" id="inicio">
-    <div class="encabezado-principal">
-      <h1>Sistema de Gestión de Productos</h1>
-      <p>Panel de control conectado a MySQL y Express</p>
+  <section class="hero">
+    <div class="contenedor hero-contenido">
+      <span class="hero-etiqueta">Catálogo en línea</span>
+      <h1>Encuentra todo lo que necesitas en un solo lugar</h1>
+      <p>Explora nuestro inventario actualizado en tiempo real, consulta disponibilidad inmediata y contáctanos para realizar tu pedido.</p>
+      <div class="hero-acciones">
+        <a href="#catalogo" class="btn btn-guardar">Ver catálogo</a>
+        <a href="productos.html" class="btn btn-secundario">Administrar inventario</a>
+      </div>
     </div>
+  </section>
 
-    <div class="panel-tienda">
-      <!-- SECCIÓN 1: Formulario de Registro -->
-      <section class="tarjeta" id="registro">
-        <h2 id="tituloFormulario">Registrar Producto</h2>
+  <br>
 
-        <form id="formularioProducto">
-          <!-- Campo oculto para almacenar el ID en caso de edición -->
-          <input type="hidden" id="productoId" value="" />
+  <main class="contenedor">
+    <section class="beneficios-grid">
+      <div class="beneficio-item">
+        <h3>Stock en tiempo real</h3>
+        <p>Inventario sincronizado directamente con nuestra base de datos.</p>
+      </div>
+      <div class="beneficio-item">
+        <h3>Precios transparentes</h3>
+        <p>Consulta valores actualizados sin costos ocultos.</p>
+      </div>
+      <div class="beneficio-item">
+        <h3>Atención directa</h3>
+        <p>Resuelve tus dudas o solicita pedidos desde nuestra sección de contacto.</p>
+      </div>
+    </section>
 
-          <div class="campo">
-            <label for="nombre">Nombre del producto:</label>
-            <input type="text" id="nombre" placeholder="Ej: Camiseta básica" required />
-          </div>
-
-          <div class="campo">
-            <label for="precio">Precio ($):</label>
-            <input type="number" id="precio" step="0.01" placeholder="Ej: 25000" required />
-          </div>
-
-          <div class="campo">
-            <label for="stock">Stock (cantidad):</label>
-            <input type="number" id="stock" placeholder="Ej: 10" required />
-          </div>
-
-          <div class="acciones-form">
-            <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar Producto</button>
-            <button type="button" id="btnCancelar" class="btn btn-cancelar">Cancelar</button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECCIÓN 2: Lista de Productos -->
-      <section class="tarjeta" id="productos">
-        <h2>Lista de Productos</h2>
-        <div id="listaProductos" class="lista-productos">
-          <!-- Los productos se cargan desde app.js -->
+    <section class="tarjeta" id="catalogo">
+      <div class="catalogo-header">
+        <div>
+          <h2>Productos Disponibles</h2>
+          <p class="subtitulo-contacto">Consulta los artículos registrados actualmente en la tienda</p>
         </div>
-      </section>
-    </div>
-  </main>
+        <div class="buscador-box">
+          <input type="text" id="buscadorProductos" placeholder="Buscar producto por nombre..." />
+        </div>
+      </div>
 
- 
+      <div id="catalogoInicio" class="lista-productos">
+        <p class="texto-estado">Cargando productos...</p>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div>
+        <h2>¿Buscas algún artículo en especial?</h2>
+        <p>Escríbenos y te ayudamos con disponibilidad o cotizaciones.</p>
+      </div>
+      <a href="contacto.html" class="btn btn-guardar">Ir a Contacto</a>
+    </section>
+  </main>
+  <br>
+
   <footer class="footer">
     <div class="contenedor footer-contenido">
       <p>&copy; 2026 Mi Tienda — Proyecto Formativo con Node.js, Express y MySQL.</p>
