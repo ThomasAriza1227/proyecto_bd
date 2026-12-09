@@ -549,3 +549,35 @@ textarea:focus {
   object-fit: cover;
   display: block;
 }
+
+#contenedorVistaPrevia {
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#vistaPreviaImagen,
+#contenedorVistaPrevia img {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  max-width: 72px;
+  max-height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  display: block;
+}
+
+#textoVistaPrevia {
+  font-size: 0.85rem;
+  color: #475569;
+  word-break: break-word;
+}
