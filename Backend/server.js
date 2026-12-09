@@ -56,8 +56,8 @@ app.get("/productos", (req, res) => {
 // 2. Crear un nuevo producto (CREATE)
 app.post("/productos", async (req, res) => {
   try {
-    const { nombre, precio, stock, imagenBase64, imagen_Url } = req.body;
-    let urlImagenFinal = imagen_Url || null;
+    const { nombre, precio, stock, imagenBase64, imagen_url } = req.body;
+    let urlImagenFinal = imagen_url || null;
 
     // Si el usuario seleccionó un archivo de imagen lo subimos a Cloudinary
     if (imagenBase64) {
@@ -141,7 +141,7 @@ app.delete("/productos/:id", (req, res) => {
 // ==========================================
 
 // 5. Registrar un nuevo mensaje de contacto (POST)
-app.post("/contactos", (req, res) => {
+app.post(["/contacto", "/contactos"], (req, res) => {
   const { nombre, email, asunto, mensaje } = req.body;
 
   // Validación básica de campos requeridos
@@ -171,7 +171,7 @@ app.post("/contactos", (req, res) => {
 });
 
 // 6. Consultar todos los mensajes de contacto (GET)
-app.get("/contactos", (req, res) => {
+app.get(["/contacto", "/contactos"], (req, res) => {
   const sql = "SELECT * FROM contactos ORDER BY fecha_registro DESC";
 
   conexion.query(sql, (error, resultados) => {
@@ -186,7 +186,7 @@ app.get("/contactos", (req, res) => {
 });
 
 // 7. Eliminar un mensaje de contacto (DELETE)
-app.delete("/contactos/:id", (req, res) => {
+app.delete(["/contacto/:id", "/contactos/:id"], (req, res) => {
   const id = req.params.id;
   const sql = "DELETE FROM contactos WHERE id = ?";
 
@@ -232,9 +232,10 @@ app.post("/resenas", async (req, res) => {
       cliente,
       calificacion: Number(calificacion),
       comentario,
-      etiquetas:{
-        pros:detalles?.pros || "",
-        contras:detalles?.contras || "",
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      detalles: {
+        pros: detalles?.pros || "",
+        contras: detalles?.contras || "",
       },
     });
     const resenaGuardada = await nuevaResena.save();
@@ -265,7 +266,8 @@ app.put("/resenas/:id", async (req, res) => {
         cliente,
         calificacion: Number(calificacion),
         comentario,
-        etiquetas: {
+        etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+        detalles: {
           pros: detalles?.pros || "",
           contras: detalles?.contras || "",
         },

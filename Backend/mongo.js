@@ -3,15 +3,15 @@ const mongoose = require("mongoose");
 
 // 1. Configuración de la conexión a MongoDB(Local en Compass)
 // En desarrollo local (Mongo Compass) usa 127.0.0.1:27017
-// En producción (Mongo Atlas / Render) toma la variable MONGO_URI del .env
+// En producción (Mongo Atlas / Render) toma la variable MONGODB_URI o MONGO_URI del .env
 
-const MONGO_URI = process.env.MONGO_URI ||
-    "mongodb://127.0.0.1:27017/tienda_nosql";
+const uriNube = process.env.MONGODB_URI || process.env.MONGO_URI;
+const MONGO_URI = uriNube || "mongodb://127.0.0.1:27017/tienda_nosql";
 
 mongoose
     .connect(MONGO_URI)
     .then(() => {
-        const modo = process.env.MONGO_URI ? "MongoDB Atlas" : "MongoDB Local";
+        const modo = uriNube ? "MongoDB Atlas" : "MongoDB Local";
         console.log(`Conexión exitosa con la BD de NoSQL: ${modo}`);
     })
     .catch((error) => {
