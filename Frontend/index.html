@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Tienda — Inicio</title>
+  <title>Mi Tienda — Catálogo e Inventario</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,60 +28,104 @@
   </header>
 
   <section class="hero">
-    <div class="contenedor hero-contenido">
-      <span class="hero-etiqueta">Catálogo en línea</span>
-      <h1>Encuentra todo lo que necesitas en un solo lugar</h1>
-      <p>Explora nuestro inventario actualizado en tiempo real, consulta disponibilidad inmediata y contáctanos para realizar tu pedido.</p>
-      <div class="hero-acciones">
-        <a href="#catalogo" class="btn btn-guardar">Ver catálogo</a>
-        <a href="productos.html" class="btn btn-secundario">Administrar inventario</a>
+    <div class="contenedor hero-grid">
+      <div class="hero-contenido">
+        <span class="hero-etiqueta">Inventario en tiempo real</span>
+        <h1>Equipamiento y tecnología listos para entrega inmediata</h1>
+        <p>
+          Consulta la disponibilidad exacta de nuestro catálogo, revisa las
+          experiencias de otros compradores y gestiona tus pedidos directamente.
+        </p>
+        <div class="hero-acciones">
+          <a href="#catalogo" class="btn btn-guardar">Explorar catálogo</a>
+          <a href="productos.html" class="btn btn-secundario">Administrar inventario</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-header">
+          <span class="punto-estado"></span>
+          <span>Plataforma sincronizada</span>
+        </div>
+        <div class="hero-metricas">
+          <div class="metrica-item">
+            <strong>Stock actualizado</strong>
+            <span>Consulta existencias y precios vigentes al instante</span>
+          </div>
+          <div class="metrica-item">
+            <strong>Opiniones verificadas</strong>
+            <span>Calificaciones y reseñas reales de clientes</span>
+          </div>
+          <div class="metrica-item">
+            <strong>Atención directa</strong>
+            <span>Soporte y cotizaciones sin intermediarios</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <br>
-
   <main class="contenedor">
     <section class="beneficios-grid">
       <div class="beneficio-item">
+        <div class="beneficio-icono">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </div>
         <h3>Stock en tiempo real</h3>
-        <p>Inventario sincronizado directamente con nuestra base de datos.</p>
+        <p>Inventario conectado directamente con nuestra base de datos.</p>
       </div>
+
       <div class="beneficio-item">
+        <div class="beneficio-icono">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23" />
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </div>
         <h3>Precios transparentes</h3>
-        <p>Consulta valores actualizados sin costos ocultos.</p>
+        <p>Valores actualizados sin cargos adicionales ocultos.</p>
       </div>
+
       <div class="beneficio-item">
-        <h3>Atención directa</h3>
-        <p>Resuelve tus dudas o solicita pedidos desde nuestra sección de contacto.</p>
+        <div class="beneficio-icono">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <h3>Atención y reseñas</h3>
+        <p>Lee experiencias de compra o envíanos tu consulta al equipo.</p>
       </div>
     </section>
 
     <section class="tarjeta" id="catalogo">
       <div class="catalogo-header">
         <div>
-          <h2>Productos Disponibles</h2>
-          <p class="subtitulo-contacto">Consulta los artículos registrados actualmente en la tienda</p>
+          <h2>Inventario Disponible</h2>
+          <p class="subtitulo-contacto">Productos registrados actualmente en la tienda</p>
         </div>
-        <div class="buscador-box">
-          <input type="text" id="buscadorProductos" placeholder="Buscar producto por nombre..." />
-        </div>
+        <a href="contacto.html" class="btn btn-cancelar">Solicitar pedido</a>
       </div>
 
-      <div id="catalogoInicio" class="lista-productos">
+      <div id="listaProductos" class="lista-productos">
         <p class="texto-estado">Cargando productos...</p>
       </div>
     </section>
 
     <section class="cta-banner">
       <div>
-        <h2>¿Buscas algún artículo en especial?</h2>
-        <p>Escríbenos y te ayudamos con disponibilidad o cotizaciones.</p>
+        <h2>¿Quieres compartir tu opinión o solicitar un artículo?</h2>
+        <p>Publica una reseña sobre tus compras o contáctanos para cotizaciones.</p>
       </div>
-      <a href="contacto.html" class="btn btn-guardar">Ir a Contacto</a>
+      <div class="cta-acciones">
+        <a href="resenas.html" class="btn btn-cancelar">Ver Reseñas</a>
+        <a href="contacto.html" class="btn btn-guardar">Ir a Contacto</a>
+      </div>
     </section>
   </main>
-  <br>
 
   <footer class="footer">
     <div class="contenedor footer-contenido">
